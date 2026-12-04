@@ -3,28 +3,26 @@ import { SafeAreaView, StatusBar, StyleSheet, View } from 'react-native';
 import HomeScreen from './src/screens/HomeScreen';
 import ExploreScreen from './src/screens/ExploreScreen';
 import DetailsScreen from './src/screens/DetailsScreen';
+import MoreScreen from './src/screens/MoreScreen';
+import MathScreen from './src/screens/MathScreen';
 import BottomNavigation from './src/components/BottomNavigation';
 import { colors } from './src/constants/theme';
 
 export default function App() {
-  const [activePage, setActivePage] = useState('home');
-
-  const renderPage = () => {
-    switch (activePage) {
-      case 'explore':
-        return <ExploreScreen onOpenDetails={() => setActivePage('details')} />;
-      case 'details':
-        return <DetailsScreen onBack={() => setActivePage('explore')} />;
-      default:
-        return <HomeScreen onExplore={() => setActivePage('explore')} />;
-    }
+  const [activePage, setActivePage] = useState('race');
+  const pages = {
+    race: <HomeScreen />,
+    calendar: <ExploreScreen />,
+    videos: <DetailsScreen />,
+    more: <MoreScreen />,
+    math: <MathScreen />,
   };
 
   return (
     <SafeAreaView style={styles.safeArea}>
-      <StatusBar barStyle="light-content" backgroundColor={colors.background} />
+      <StatusBar barStyle="dark-content" backgroundColor={colors.background} />
       <View style={styles.container}>
-        <View style={styles.content}>{renderPage()}</View>
+        <View style={styles.content}>{pages[activePage] || pages.race}</View>
         <BottomNavigation activePage={activePage} onChange={setActivePage} />
       </View>
     </SafeAreaView>

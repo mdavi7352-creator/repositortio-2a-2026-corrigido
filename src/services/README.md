@@ -1,10 +1,7 @@
-# Estrutura inicial da API
+# Serviço de dados da F1
 
-A interface não chama `fetch` diretamente. As requisições ficam centralizadas em `api.js`.
+`f1.js` consulta `sessions`, `position` e `drivers` da API independente [OpenF1](https://openf1.org/). A tela busca a sessão mais recente e consulta novamente a cada 15 segundos enquanto estiver aberta.
 
-1. Crie/defina a URL do backend em `EXPO_PUBLIC_API_URL`.
-2. Ajuste os caminhos (`/items`, `/users` etc.) conforme as rotas reais do backend.
-3. Crie arquivos de serviço por domínio, por exemplo `itemsService.js`.
-4. Nunca coloque senhas, tokens privados ou chaves secretas no aplicativo. Variáveis `EXPO_PUBLIC_` ficam visíveis no app.
+O OpenF1 oferece acesso histórico sem autenticação e informa que o acesso a dados ao vivo pode exigir uma assinatura. A interface diferencia uma sessão em andamento de uma posição histórica e sempre mantém o link para o Live Timing oficial da F1.
 
-A API ainda não está conectada: `https://api.exemplo.com` é apenas um endereço ilustrativo.
+O app não fornece vídeo. Os links de transmissão abrem F1 TV ou a página oficial de opções para assistir. Disponibilidade, canais e planos variam por região.

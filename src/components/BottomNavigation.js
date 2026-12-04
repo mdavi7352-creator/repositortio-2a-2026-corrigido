@@ -3,9 +3,11 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { colors } from '../constants/theme';
 
 const items = [
-  { id: 'home', label: 'Início', icon: '⌂' },
-  { id: 'explore', label: 'Explorar', icon: '⌕' },
-  { id: 'details', label: 'Detalhes', icon: '◈' },
+  { id: 'race', label: 'Corrida' },
+  { id: 'calendar', label: 'Calendário' },
+  { id: 'videos', label: 'Vídeos' },
+  { id: 'more', label: 'Mais' },
+  { id: 'math', label: 'Matemática' },
 ];
 
 export default function BottomNavigation({ activePage, onChange }) {
@@ -18,11 +20,12 @@ export default function BottomNavigation({ activePage, onChange }) {
             key={item.id}
             accessibilityRole="button"
             accessibilityState={{ selected: active }}
+            accessibilityLabel={item.label}
             onPress={() => onChange(item.id)}
             style={styles.item}
           >
-            <Text style={[styles.icon, active && styles.active]}>{item.icon}</Text>
             <Text style={[styles.label, active && styles.active]}>{item.label}</Text>
+            {active ? <View style={styles.indicator} /> : null}
           </Pressable>
         );
       })}
@@ -31,16 +34,9 @@ export default function BottomNavigation({ activePage, onChange }) {
 }
 
 const styles = StyleSheet.create({
-  bar: {
-    flexDirection: 'row',
-    paddingTop: 12,
-    paddingBottom: 10,
-    backgroundColor: colors.surface,
-    borderTopWidth: 1,
-    borderTopColor: colors.border,
-  },
-  item: { flex: 1, alignItems: 'center', gap: 3 },
-  icon: { color: colors.muted, fontSize: 22 },
-  label: { color: colors.muted, fontSize: 11, fontWeight: '600' },
+  bar: { flexDirection: 'row', paddingTop: 12, paddingBottom: 10, backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.border },
+  item: { flex: 1, alignItems: 'center', paddingVertical: 6 },
+  label: { color: colors.muted, fontSize: 10, fontWeight: '600' },
   active: { color: colors.primary },
+  indicator: { position: 'absolute', top: -13, width: 22, height: 2, borderRadius: 2, backgroundColor: colors.primary },
 });

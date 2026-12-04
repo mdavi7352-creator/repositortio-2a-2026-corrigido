@@ -1,0 +1,21 @@
+export const F1_URL = 'https://www.formula1.com';
+export const F1_LINKS = {
+  calendar: `${F1_URL}/en/racing/2026`,
+  liveTiming: `${F1_URL}/en/timing/f1-live`,
+  watch: `${F1_URL}/en/latest/article/what-time-is-the-formula-1-2026-abu-dhabi-grand-prix-and-how-can-i-watch-it.auMfAZ07FZ6PXx40pSlS7`,
+  f1tv: 'https://f1tv.formula1.com/',
+  videos: `${F1_URL}/en/video`,
+  youtube: 'https://www.youtube.com/@F1/videos',
+  news: `${F1_URL}/en/latest`,
+  drivers: `${F1_URL}/en/drivers`,
+  teams: `${F1_URL}/en/teams`,
+  standings: `${F1_URL}/en/results/2026/drivers.html`,
+  constructors: `${F1_URL}/en/results/2026/team.html`,
+  results: `${F1_URL}/en/results/2026/races.html`,
+  fantasy: 'https://fantasy.formula1.com/',
+  store: 'https://f1store.formula1.com/',
+  tickets: 'https://tickets.formula1.com/',
+  f1Academy: 'https://www.f1academy.com/',
+  f2: 'https://www.fiaformula2.com/',
+  unlocked: `${F1_URL}/en/f1-unlocked`,
+};
