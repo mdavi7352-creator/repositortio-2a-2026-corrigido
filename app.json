@@ -1,8 +1,8 @@
 {
   "expo": {
-    "name": "repositortio-2a-2026",
-    "slug": "repositortio-2a-2026",
-    "schema": "repositortio-2a-2026",
+    "name": "F1 Paddock",
+    "slug": "f1-paddock",
+    "schema": "f1-paddock",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
@@ -11,7 +11,7 @@
     "splash": {
       "image": "./assets/splash-icon.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#F4F5F6"
     },
     "ios": {
       "supportsTablet": true
@@ -19,9 +19,8 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
-      },
-      "edgeToEdgeEnabled": true
+        "backgroundColor": "#F4F5F6"
+      }
     },
     "web": {
       "favicon": "./assets/favicon.png"

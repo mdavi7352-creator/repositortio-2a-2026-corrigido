@@ -2,16 +2,39 @@ import React from 'react';
 import { Linking, Pressable, StyleSheet, Text, View } from 'react-native';
 import Screen from '../components/Screen';
 import { colors } from '../constants/theme';
+import { F1_LINKS } from '../constants/f1Links';
+import { F1_PHOTOS, PhotoHero } from '../components/F1Visuals';
 
-const videos=[
- {title:'Melhores momentos dos GPs',subtitle:'Replays, ultrapassagens e momentos decisivos',url:'https://www.youtube.com/@F1/search?query=race%20highlights'},
- {title:'Classificação e pole position',subtitle:'Voltas rápidas e disputas por posição',url:'https://www.youtube.com/@F1/search?query=qualifying%20highlights'},
- {title:'Bastidores e especiais',subtitle:'Rádio das equipes, entrevistas e histórias do paddock',url:'https://www.youtube.com/@F1/videos'}
+function open(url) { Linking.openURL(url).catch(() => {}); }
+
+const collections = [
+  ['Melhores momentos', 'Largadas, ultrapassagens e chegadas.', F1_LINKS.videos],
+  ['Câmeras onboard', 'Veja a corrida pela perspectiva dos pilotos.', 'https://www.youtube.com/@F1/search?query=onboard'],
+  ['Rádio das equipes', 'Mensagens e decisões durante a prova.', 'https://www.youtube.com/@F1/search?query=team%20radio'],
+  ['Análises e bastidores', 'Entrevistas e histórias do paddock.', F1_LINKS.videos],
 ];
-export default function DetailsScreen(){return <Screen>
- <Text style={styles.kicker}>REPLAY • ON DEMAND</Text><Text style={styles.title}>Highlights</Text><Text style={styles.subtitle}>Reviva os melhores momentos da categoria.</Text>
- <View style={styles.hero}><Text style={styles.play}>▶</Text><Text style={styles.heroTitle}>A EMOÇÃO NÃO PARA.</Text><Text style={styles.heroCopy}>Vídeos e melhores momentos no canal oficial da Fórmula 1.</Text><Pressable style={styles.button} onPress={()=>Linking.openURL('https://www.youtube.com/@F1/videos')}><Text style={styles.buttonText}>VER CANAL OFICIAL ↗</Text></Pressable></View>
- {videos.map(v=><Pressable key={v.title} style={styles.item} onPress={()=>Linking.openURL(v.url)}><View style={styles.thumb}><Text style={styles.thumbPlay}>▶</Text></View><View style={{flex:1}}><Text style={styles.itemTitle}>{v.title}</Text><Text style={styles.itemCopy}>{v.subtitle}</Text></View><Text style={styles.arrow}>↗</Text></Pressable>)}
- <Text style={styles.note}>Links para vídeos publicados pela conta oficial da F1 no YouTube. A disponibilidade varia por região.</Text>
- </Screen>}
-const styles=StyleSheet.create({kicker:{color:colors.primary,fontSize:10,fontWeight:'900',letterSpacing:1.6,marginBottom:10},title:{color:colors.text,fontSize:30,fontWeight:'900'},subtitle:{color:colors.muted,fontSize:13,marginTop:8,marginBottom:22},hero:{backgroundColor:'#211416',borderColor:'#552321',borderWidth:1,borderRadius:19,padding:20,marginBottom:22},play:{color:colors.primary,fontSize:32,marginBottom:14},heroTitle:{color:colors.text,fontSize:23,fontWeight:'900'},heroCopy:{color:'#C4A9A8',fontSize:12,lineHeight:19,marginTop:8},button:{alignSelf:'flex-start',backgroundColor:colors.primary,borderRadius:9,paddingHorizontal:14,paddingVertical:12,marginTop:18},buttonText:{color:colors.white,fontWeight:'900',fontSize:9,letterSpacing:1},item:{flexDirection:'row',alignItems:'center',gap:12,backgroundColor:colors.surface,borderColor:colors.border,borderWidth:1,borderRadius:15,padding:12,marginBottom:10},thumb:{width:62,height:54,backgroundColor:'#35191B',borderRadius:9,alignItems:'center',justifyContent:'center'},thumbPlay:{color:colors.primary,fontSize:20},itemTitle:{color:colors.text,fontSize:12,fontWeight:'900'},itemCopy:{color:colors.muted,fontSize:10,lineHeight:15,marginTop:4},arrow:{color:colors.primary,fontSize:18},note:{color:'#737B86',fontSize:9,lineHeight:15,marginTop:12}});
+
+export default function DetailsScreen() {
+  return (
+    <Screen contentContainerStyle={styles.page}>
+      <Text style={styles.title}>Vídeos</Text>
+      <Text style={styles.subtitle}>Corridas, onboard e bastidores da temporada.</Text>
+      <PhotoHero source={F1_PHOTOS.raceAction} style={styles.hero}>
+        <View style={styles.heroCopy}><Text style={styles.heroEyebrow}>F1 VIDEO</Text><Text style={styles.heroTitle}>Veja a ação da pista.</Text><Pressable accessibilityRole="link" style={styles.heroButton} onPress={() => open(F1_LINKS.videos)}><Text style={styles.heroButtonText}>Abrir vídeos da F1 ↗</Text></Pressable></View>
+      </PhotoHero>
+
+      <Text style={styles.sectionTitle}>Coleções</Text>
+      <View style={styles.list}>{collections.map(([title, description, url]) => <Pressable key={title} accessibilityRole="link" onPress={() => open(url)} style={styles.item}><View style={styles.itemCopy}><Text style={styles.itemTitle}>{title}</Text><Text style={styles.itemDescription}>{description}</Text></View><Text style={styles.arrow}>↗</Text></Pressable>)}</View>
+
+      <View style={styles.f1tv}><Text style={styles.f1tvTitle}>F1 TV</Text><Text style={styles.f1tvCopy}>Veja os planos e confira a disponibilidade de transmissão na sua região. Alguns recursos exigem assinatura.</Text><Pressable onPress={() => open(F1_LINKS.f1tv)}><Text style={styles.f1tvLink}>Conhecer F1 TV ↗</Text></Pressable></View>
+      <Text style={styles.note}>Os vídeos abrem nos canais oficiais da F1. A disponibilidade pode variar por país.</Text>
+    </Screen>
+  );
+}
+
+const styles = StyleSheet.create({
+  page: { paddingHorizontal: 18, paddingTop: 16, paddingBottom: 28 }, title: { color: colors.text, fontSize: 25, fontWeight: '700' }, subtitle: { color: colors.muted, fontSize: 12, marginTop: 5, marginBottom: 16 },
+  hero: { height: 205, minHeight: 205, borderRadius: 12, marginBottom: 22 }, heroCopy: { padding: 15 }, heroEyebrow: { color: '#FFFFFF', fontSize: 9, fontWeight: '600' }, heroTitle: { color: '#FFFFFF', fontSize: 22, fontWeight: '700', marginTop: 5 }, heroButton: { alignSelf: 'flex-start', backgroundColor: '#FFFFFF', borderRadius: 6, paddingHorizontal: 11, paddingVertical: 9, marginTop: 10 }, heroButtonText: { color: colors.text, fontSize: 10, fontWeight: '600' },
+  sectionTitle: { color: colors.text, fontSize: 15, fontWeight: '700', marginBottom: 9 }, list: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 10, overflow: 'hidden' }, item: { minHeight: 55, flexDirection: 'row', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 9, borderBottomWidth: 1, borderBottomColor: '#F0F1F2' }, itemCopy: { flex: 1 }, itemTitle: { color: colors.text, fontSize: 11, fontWeight: '600' }, itemDescription: { color: colors.muted, fontSize: 9, marginTop: 3 }, arrow: { color: colors.primary, fontSize: 14, marginLeft: 10 },
+  f1tv: { backgroundColor: '#FFF7F7', borderWidth: 1, borderColor: '#F1DDDE', borderRadius: 10, padding: 13, marginTop: 18 }, f1tvTitle: { color: colors.text, fontSize: 15, fontWeight: '700' }, f1tvCopy: { color: colors.muted, fontSize: 10, lineHeight: 15, marginTop: 5 }, f1tvLink: { color: colors.primary, fontSize: 10, fontWeight: '600', marginTop: 9 }, note: { color: colors.muted, fontSize: 8, lineHeight: 13, marginTop: 14 },
+});
